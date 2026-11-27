@@ -1,0 +1,29 @@
+@font-face{font-family:'Amerigo BT';src:url('/fonts/AmerigoBT.woff2') format('woff2'),url('/fonts/AmerigoBT.ttf') format('truetype'),local('Amerigo BT'),local('AmerigoBT-Roman');font-weight:400;font-display:swap;}
+@import 'tailwindcss';
+@theme { --font-sans: var(--font-manrope), 'Manrope', Arial, sans-serif; --color-brand: #124c36; --color-lime: #d9da60; --font-serif: var(--font-playfair), 'Playfair', Georgia, serif; }
+body { margin:0; overflow-x:clip; background:#fff; color:#124c36; font-family:var(--font-manrope),'Manrope',Arial,sans-serif; }
+button,a { cursor:pointer; } button:focus-visible,a:focus-visible {outline:2px solid #124c36;outline-offset:3px;} input:focus,select:focus,textarea:focus{outline:none;} html {scroll-behavior:smooth;} .heading {font-family:var(--font-playfair),'Playfair',Georgia,serif;font-optical-sizing:auto;font-variation-settings:"wdth" 100;letter-spacing:.01em;} .strip {scrollbar-width:none;} .strip::-webkit-scrollbar{display:none;}
+
+/* ---- Animations ---- */
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes slowZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.marquee{animation:marquee 30s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.hero-img{animation:slowZoom 1.6s ease-out both}
+.hero-text>*{animation:fadeUp .8s ease-out both}
+.hero-text>*:nth-child(2){animation-delay:.15s}.hero-text>*:nth-child(3){animation-delay:.3s}.hero-text>*:nth-child(4){animation-delay:.45s}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.lift{transition:transform .35s ease,box-shadow .35s ease}
+.lift:hover{transform:translateY(-6px)}
+.lift:hover img.zoom{transform:scale(1.06)}
+img.zoom{transition:transform .5s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@keyframes spinSlow{to{transform:rotate(360deg)}} .spin-slow{animation:spinSlow 18s linear infinite}
+/* Shop menu open animation */
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes itemIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.menu-in{animation:menuIn .35s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+.menu-item{animation:itemIn .45s cubic-bezier(.2,.8,.2,1) backwards}

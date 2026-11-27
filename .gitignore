@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*
+.DS_Store
+**/.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts
+# Large source videos (over GitHub limits) — kept locally, not in git
+video-originals/
