@@ -1,13 +1,13 @@
 'use client';
 import {useRef} from 'react';
 import Link from 'next/link';
-import {ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, Star, MapPin, Phone, Leaf, Flame, Truck, PackageCheck, Droplet, Sparkles, ChefHat} from 'lucide-react';
+import {ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, Star, MapPin, Phone, Leaf, Flame, Truck, PackageCheck} from 'lucide-react';
 import {gifts, inr} from '@/lib/catalog';
 import {ShopCard} from './ListingUI';
 import {useCart} from './CartProvider';
 
 /* Homepage sections modelled on a typical sweets-shop storefront layout:
-   trust strip → shop by category → product rows → gifting → testimonials → brand values → visit us. */
+   trust strip → shop by category → product rows → gifting → testimonials → visit us. */
 
 const navBtn = 'flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 transition hover:border-brand';
 
@@ -127,35 +127,7 @@ export function Testimonials() {
   </section>;
 }
 
-/* ---------- 5. Brand values (poster banner) ---------- */
-const values = [
-  [ChefHat, 'Freshly Prepared', 'Made in small batches, every single day.'],
-  [Sparkles, 'Authentic Mysore Taste', 'Family recipes, unchanged for generations.'],
-  [Droplet, 'Pure Ghee & Cold-pressed Oils', 'Real ingredients for real flavour.'],
-  [Leaf, 'No Preservatives', 'Nothing artificial — just honest snacks.'],
-] as const;
-const Lotus = ({className}: {className: string}) => <svg viewBox="0 0 200 260" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden className={`rooted-lotus ${className}`}>
-  <path d="M0 22C26 52 34 98 8 148M0 60C42 42 78 52 108 60C104 100 66 138 10 152M34 54C52 70 48 110 12 150M60 98C92 88 124 104 152 136C112 130 52 136 10 154M10 156C52 144 94 152 120 168C92 186 40 184 8 160M8 162C42 172 62 196 66 236C46 218 18 190 4 164M50 184C78 188 92 204 94 224M20 150C52 138 84 124 106 64M24 156C70 144 110 138 148 136" />
-</svg>;
-export function BrandValues() {
-  return <section className="rooted reveal">
-    <p className="rooted-top"><span>Hari Govinda’s</span><span>Rooted in Mysore</span><span>Sweets &amp; Savouries</span></p>
-    <h2 className="rooted-title" aria-label="Rich. Rooted. Real."><span aria-hidden>Rich. Rooted. <span>Real.</span></span></h2>
-    <div className="rooted-stage">
-      <p className="rooted-tag">Handcrafted<br />with care.</p>
-      <p className="rooted-tag">Hand-stirred, hand-pressed, <br />every time.</p>
-      <div className="rooted-band"><Lotus className="left-0" /><Lotus className="right-0 -scale-x-100" /></div>
-      <div className="rooted-shadow" />
-      <img src="/images/thali.webp" width={1098} height={1060} alt="Brass thali of ladoo, murukku, sev, Mysore Pak, barfi and ribbon savouries on a banana leaf" loading="lazy" />
-    </div>
-    <ul className="rooted-values grid">
-      {values.map(([I, t, d]) => <li key={t}><I size={30} strokeWidth={1.3} /><span><b>{t}</b><i>{d}</i></span></li>)}
-    </ul>
-    <Link href="/about" className="rooted-btn">Our Story <ArrowRight size={18} strokeWidth={1.6} /></Link>
-  </section>;
-}
-
-/* ---------- 6. Visit us ---------- */
+/* ---------- 5. Visit us ---------- */
 const store = {
   name: 'Hotel Hari Govinda’s',
   address: 'Mysore - Bangalore Highway, Kalasthavadi (Payana), Mandya, Karnataka - 571477',
