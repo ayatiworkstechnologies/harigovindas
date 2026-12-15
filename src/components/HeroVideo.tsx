@@ -2,13 +2,13 @@
 import {useEffect, useRef, useState} from 'react';
 import {Pause, Play, Volume2, VolumeX} from 'lucide-react';
 
-const SRC = '/videos/hero-540.mp4';
+const SRC = '/videos/hero.mp4';
 /** Background video for the hero. */
 export default function HeroVideo() {
   const v = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
-  // Single hero file (1440×600). Set muted imperatively so browsers allow autoplay.
+  // Single hero file (1440×600 web copy of video-originals/video-hero.mp4). Set muted imperatively so browsers allow autoplay.
   useEffect(() => {
     const el = v.current; if (!el) return;
     el.muted = true;
@@ -17,7 +17,7 @@ export default function HeroVideo() {
   }, []);
   const toggle = () => { const el = v.current; if (!el) return; if (el.paused) el.play().catch(() => {}); else el.pause(); };
   return <>
-    <video ref={v} src={SRC} poster="/images/hero-video-poster.jpg" autoPlay muted={muted} loop playsInline preload="metadata" aria-label="Hari Govinda’s store video"
+    <video ref={v} src={SRC} poster="/images/hero-poster.jpg" autoPlay muted={muted} loop playsInline preload="metadata" aria-label="Hari Govinda’s store video"
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
       className="hero-img absolute inset-0 h-full w-full object-cover" />
     <button onClick={() => { const el = v.current; if (el) { el.muted = !muted; el.play().catch(() => {}); } setMuted(m => !m); }} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}

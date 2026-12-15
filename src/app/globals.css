@@ -27,3 +27,136 @@ img.zoom{transition:transform .5s ease}
 @keyframes itemIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .menu-in{animation:menuIn .35s cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
 .menu-item{animation:itemIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+
+
+/* ---- Homepage scroll intro (see IntroHero.tsx / HomeMotion.tsx) ---- */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.home>section[id]{scroll-margin-top:84px}
+.home .strip{overflow-y:hidden}
+.intro-bar{position:fixed;inset:0 0 auto;z-index:2;background:#fff;transition:box-shadow .3s ease}
+.intro-bar[data-floating]{box-shadow:0 4px 24px rgb(18 76 54/.1)}
+/* Base = finished layout: the video sits in its banner. */
+.intro-stage{position:relative;z-index:30}
+.intro-slot{position:relative}
+.intro-frame{position:absolute;inset:0}
+.intro-cue,.intro-travel{display:none}
+.rise{translate:0 var(--ry,0px)}
+@media (prefers-reduced-motion:no-preference){
+  .intro-stage{position:sticky;top:0}
+  .intro-slot{position:static}
+  .intro-frame{inset:0 auto auto 50%;margin-left:-50vw;width:100vw;height:100lvh;will-change:width,height,top,left}
+  .intro-travel{display:block;height:100svh}
+  .intro-cue{display:flex;position:absolute;inset:auto 0 0;justify-content:center;padding:7rem 1rem calc(100lvh - 100svh + 1.75rem);background:linear-gradient(to top,rgb(0 0 0/.5),transparent);pointer-events:none}
+  .intro-cue button{pointer-events:auto}
+  .intro-cue-line{position:relative;display:block;width:1px;height:44px;overflow:hidden;background:rgb(255 255 255/.35)}
+  .intro-cue-line::after{content:'';position:absolute;inset:0;background:#fff;animation:cueDrop 2s cubic-bezier(.65,0,.35,1) infinite}
+  [data-intro=active] .intro-bar{pointer-events:none}
+  [data-intro=active] .intro-frame{border-radius:0}
+  html:has([data-intro=active]) .intro-hide{opacity:0;visibility:hidden;pointer-events:none}
+  /* Hidden until the script reveals them. */
+  [data-intro=active] .intro-bar,[data-intro=active] [data-intro-strip]{opacity:0}
+}
+@keyframes cueDrop{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+
+/* ---- "Munch for moods" banner: sizes are % of the 1440px artwork (1cqw = 14.4px) ---- */
+.munch{container-type:inline-size;background:#111c15}
+.munch-copy{position:relative;padding:2.25rem 1.5rem 0}
+.munch-copy{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.munch .heading{font-weight:340;font-optical-sizing:none;font-variation-settings:"wdth" 100,"opsz" 90}
+.munch-copy h2{color:#ead78f;font-size:clamp(1.5rem,7.4cqw,2.6rem);line-height:1.3}
+.munch-copy p{margin-top:.9rem;color:rgb(255 255 255/.75);font-size:.95rem;font-weight:300;line-height:1.5}
+.munch-copy a{margin-top:1.25rem;border-radius:999px;background:#1f1d20;color:#fff;font-size:.95rem;padding:.65rem 1.4rem;transition:background .3s,color .3s}
+.munch-copy a:hover{background:var(--color-lime);color:var(--color-brand)}
+.munch-art{position:relative;display:block;width:158%;max-width:none;height:auto;margin:-1rem 0 0 -58%;mask-image:linear-gradient(to bottom,transparent,#000 28%)}
+.munch{display:flex;flex-direction:column-reverse}
+@media (min-width:768px){
+  .munch{display:block;aspect-ratio:1440/500}
+  .munch-art{width:100%;height:100%;margin:0;object-fit:cover;mask-image:none}
+  .munch-copy{position:absolute;left:6.55cqw;top:7.75cqw;padding:0}
+  .munch-copy h2{font-size:3.25cqw;line-height:4.31cqw;letter-spacing:.032em;white-space:nowrap}
+  .munch-copy p{margin-top:1.25cqw;font-size:max(12px,1.275cqw);line-height:1.5}
+  .munch-copy a{margin-top:1.1cqw;font-size:max(12px,1.1cqw);line-height:1;letter-spacing:.02em;padding:.7cqw 1.38cqw}
+}
+
+/* ---- “Rich. Rooted. Real.” poster banner (sizes follow the banner's own width via cqw) ---- */
+.rooted{--maroon:#6d0b0c;container-type:inline-size;position:relative;overflow:hidden;border-radius:.75rem;padding:2rem 0 3rem;background:radial-gradient(ellipse at 50% 35%,#f8e6d6,#efdccb 60%,#e6d0bc)}
+.rooted::before{content:'';position:absolute;inset:0;opacity:.2;mix-blend-mode:multiply;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .3 0 0 0 1.4 -.5'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rooted-top{position:relative;display:flex;justify-content:center;font-size:clamp(.56rem,1.15cqw,1.1rem);font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:2}
+.rooted-top span{padding:0 clamp(.6rem,3.2cqw,3.2rem);text-align:center;white-space:nowrap}
+.rooted-top span+span{border-left:1px solid currentColor}
+.rooted-top span:nth-child(2){color:var(--maroon)}
+.rooted-title{position:relative;margin-top:1.6cqw;height:18.4cqw;color:var(--maroon);font-family:var(--font-gothic),Impact,sans-serif;text-transform:uppercase;text-align:center;white-space:nowrap}
+.rooted-title>span{display:block;font-size:16cqw;line-height:.74;word-spacing:-.04em;transform:scaleY(1.5);transform-origin:top}
+.rooted-stage{position:relative;height:37.4cqw;margin-top:-4.2cqw}
+.rooted-stage img{position:absolute;left:50%;top:0;width:36.6cqw;height:auto;transform:translateX(-50%)}
+.rooted-band{position:absolute;left:4.9cqw;right:4.9cqw;top:11.8cqw;height:21.4cqw;overflow:hidden;background:linear-gradient(100deg,#0f3d2b,#17533b 35%,#124c36 60%,#0c3525)}
+.rooted-lotus{position:absolute;top:50%;height:86%;width:auto;translate:0 -50%;color:#b9a860;opacity:.5}
+.rooted-shadow{position:absolute;left:50%;top:5cqw;width:35cqw;height:34cqw;margin-left:-14cqw;border-radius:50%;background:#1b0d04;opacity:.5;filter:blur(1.6cqw)}
+.rooted-tag{position:absolute;top:6.3cqw;font-size:clamp(.6rem,1.12cqw,1.1rem);font-weight:500;letter-spacing:.14em;line-height:1.55;text-transform:uppercase;white-space:nowrap}
+.rooted-tag:first-child{right:calc(50% + 20cqw)}
+.rooted-tag:nth-child(2){left:calc(50% + 20cqw)}
+.rooted-tag::before{content:'';position:absolute;top:50%;width:2.2cqw;height:1px;background:currentColor;opacity:.7}
+.rooted-tag:first-child::before{right:calc(100% + 1cqw)}
+.rooted-tag:nth-child(2)::before{left:calc(100% + 1cqw)}
+.rooted-values{position:relative;grid-template-columns:repeat(4,1fr);margin:2.6cqw 4.9cqw 0}
+.rooted-values li{display:flex;align-items:flex-start;gap:.9rem;padding:0 1.6cqw}
+.rooted-values li+li{border-left:1px solid rgb(18 76 54/.35)}
+.rooted-values svg{flex-shrink:0}
+.rooted-values b{display:block;font-size:.84rem;letter-spacing:.05em;line-height:1.35;text-transform:uppercase}
+.rooted-values i{display:block;margin-top:.3rem;font-family:var(--font-playfair),Georgia,serif;font-size:.95rem;line-height:1.35}
+.rooted-btn{position:relative;display:flex;width:max-content;margin:2.6rem auto 0;align-items:center;gap:1.4rem;border-radius:999px;background:var(--maroon);color:#fbeee2;padding:.95rem 2.4rem;font-size:.88rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
+.rooted-btn:hover{background:var(--color-brand)}
+@container (max-width:900px){
+  .rooted-values{grid-template-columns:1fr 1fr;gap:1.8rem 0;margin-top:2.2rem}
+  .rooted-values li{padding:0 1rem}
+  .rooted-values li:nth-child(3){border-left:0}
+}
+@container (max-width:600px){
+  .rooted-top span{letter-spacing:.07em;padding:0 2.6cqw}
+  .rooted-title{margin-top:1.3rem;height:68cqw}
+  .rooted-title>span{font-size:23.6cqw;line-height:.9;transform:scaleY(1.55)}
+  .rooted-title>span>span{display:block}
+  .rooted-stage{height:92cqw;margin-top:-5cqw}
+  .rooted-stage img{width:74cqw;top:0}
+  .rooted-band{left:0;right:0;top:20cqw;height:46cqw}
+  .rooted-lotus{height:70%}
+  .rooted-shadow{width:70cqw;height:68cqw;margin-left:-30cqw;top:9cqw;filter:blur(3cqw)}
+  .rooted-tag{top:76cqw;white-space:normal;font-size:.62rem;letter-spacing:.08em}
+  .rooted-tag::before{display:none}
+  .rooted-tag:first-child{left:6cqw;right:auto}
+  .rooted-tag:nth-child(2){left:auto;right:6cqw;text-align:right}
+  .rooted-values{margin:0 2cqw}
+  .rooted-values li{flex-direction:column;gap:.5rem}
+  .rooted-values b{font-size:.76rem}
+  .rooted-values i{font-size:.88rem}
+}
+/* Tablet and desktop: the banner is a fixed 700px tall. Phones keep their natural height so the text stays readable. */
+@media (min-width:640px){
+  .rooted{height:700px;padding:1.35rem 0 1.25rem;display:flex;flex-direction:column}
+  .rooted-top{font-size:clamp(.62rem,1.05cqw,.95rem);line-height:1.6}
+  .rooted-title{--f:min(215px,15.6cqw);margin-top:.7rem;height:calc(var(--f)*.76)}
+  .rooted-title>span{font-size:var(--f);transform:scaleY(1.03)}
+  .rooted-stage{height:357px;margin-top:-44px;flex-shrink:0}
+  .rooted-stage img{width:370px}
+  .rooted-band{top:118px;height:200px}
+  .rooted-shadow{top:48px;width:350px;height:345px;margin-left:-145px;filter:blur(18px)}
+  .rooted-tag{top:60px;font-size:clamp(.6rem,1.05cqw,.9rem);line-height:1.5}
+  .rooted-tag:first-child{right:calc(50% + 208px)}
+  .rooted-tag:nth-child(2){left:calc(50% + 208px)}
+  .rooted-tag::before{width:4cqw}
+  .rooted-values{margin:auto 4.9cqw 0;gap:.8rem 0}
+  .rooted-values b{font-size:.8rem;letter-spacing:.03em}
+  .rooted-values i{margin-top:.15rem;font-size:.88rem;line-height:1.3}
+  .rooted-btn{margin-top:auto;padding:.72rem 2.2rem;font-size:.82rem}
+}
+@media (min-width:640px) and (max-width:1000px){
+  .rooted-stage{height:309px;margin-top:-26px}
+  .rooted-stage img{width:320px}
+  .rooted-band{top:102px;height:172px}
+  .rooted-shadow{width:300px;height:296px;margin-left:-125px}
+  .rooted-tag{top:40px;width:calc(50% - 176px - 2.5cqw);white-space:normal}
+  .rooted-tag:first-child{right:calc(50% + 176px);text-align:right}
+  .rooted-tag:nth-child(2){left:calc(50% + 176px)}
+  .rooted-tag:nth-child(2) br,.rooted-tag::before{display:none}
+}

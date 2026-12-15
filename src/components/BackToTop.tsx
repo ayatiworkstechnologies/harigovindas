@@ -14,7 +14,7 @@ export default function BackToTop() {
   }, []);
   const top = () => window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   return <button onClick={top} aria-label="Back to top"
-    className={`fixed right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-xl ring-2 ring-white transition-all duration-300 hover:-translate-y-1 hover:bg-lime hover:text-brand ${count > 0 ? 'bottom-24' : 'bottom-4'} ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
+    className={`intro-hide fixed right-4 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-xl ring-2 ring-white transition-all duration-300 hover:-translate-y-1 hover:bg-lime hover:text-brand ${count > 0 ? 'bottom-24' : 'bottom-4'} ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
     <ArrowUp size={20} />
   </button>;
 }

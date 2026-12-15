@@ -15,7 +15,7 @@ export default function FloatingReel({src = '/videos/reel-1.mp4', title = 'Speci
   const close = () => setOpen(false);
   const ctl = 'flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur hover:bg-black/70';
 
-  return <div className={`fixed right-4 z-30 ${count > 0 ? 'bottom-40' : 'bottom-20'} overflow-hidden rounded-2xl bg-brand shadow-2xl ring-2 ring-white transition-all duration-300 ${big ? 'w-[260px] md:w-[300px]' : 'w-[110px] md:w-[140px]'}`} style={{aspectRatio: '9/16'}}>
+  return <div className={`intro-hide fixed right-4 z-30 ${count > 0 ? 'bottom-40' : 'bottom-20'} overflow-hidden rounded-2xl bg-brand shadow-2xl ring-2 ring-white transition-all duration-300 ${big ? 'w-[260px] md:w-[300px]' : 'w-[110px] md:w-[140px]'}`} style={{aspectRatio: '9/16'}}>
     <video ref={v} src={`${src}#t=0.1`} muted={muted} loop playsInline autoPlay preload="metadata" aria-label={title}
       className="h-full w-full cursor-pointer object-cover" onClick={() => { setBig(b => !b); if (!big) setMuted(false); }} />
     <div className="absolute right-2 top-2 flex gap-1.5">

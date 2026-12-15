@@ -1,5 +1,28 @@
-'use client';
-import {useRef} from 'react';
-import {ChevronLeft,ChevronRight} from 'lucide-react';
-const items=[['Mysore Pak','mysore-pak','mysore-Pak-bg'],['Butter Murukku','butter-murukku','butter-murukku-bg'],['Kaju Katli','kaju-katli','kaju-katli-bg'],['Madras Mixture','madras-mixture','madras-mixture-bg']];
-export default function Collection(){const ref=useRef<HTMLDivElement>(null);return <section id="collection" className="reveal relative flex flex-col justify-center overflow-hidden py-4 px-[4%] md:h-[600px] md:px-[70px]"><img src="/images/side-dsg.svg" alt="" aria-hidden className="pointer-events-none absolute left-0 top-0 hidden h-full w-[50px] object-cover object-top md:block"/><img src="/images/side-dsg.svg" alt="" aria-hidden className="pointer-events-none absolute right-0 top-0 hidden h-full w-[50px] -scale-x-100 object-cover object-top md:block"/><h2 className="heading text-center font-bold text-2xl md:text-3xl">Explore Our Signature Collection</h2><div className="mx-auto mt-2 h-px w-36 bg-brand/30"/><p className="mx-auto mt-3 max-w-[780px] text-center text-sm md:text-base tracking-wide text-gray-500">A carefully curated selection of traditional sweets and savory delights, crafted with pure ingredients and time-honored recipes. Experience rich flavors, irresistible freshness, and the warmth of homemade goodness in every bite.</p><div className="flex justify-end gap-2 my-2"><button aria-label="Previous collection" onClick={()=>ref.current?.scrollBy({left:-250,behavior:'smooth'})} className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200"><ChevronLeft size={18}/></button><button aria-label="Next collection" onClick={()=>ref.current?.scrollBy({left:250,behavior:'smooth'})} className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200"><ChevronRight size={18}/></button><a href="/products" className="flex h-9 items-center rounded-full border border-gray-200 px-4 text-sm">View All</a></div><div ref={ref} className="strip flex gap-4 overflow-x-auto snap-x px-[3%] py-3 lg:justify-center">{items.map(([name,img,bg])=><a href="#bestsellers" key={img} className="lift relative block h-[356px] w-[310px] shrink-0 snap-start overflow-visible"><img src={`/images/${bg}.svg`} alt="" className="absolute inset-0 h-full w-full rounded-xl"/><h3 className="heading absolute inset-x-0 top-[9%] text-center text-white text-lg md:text-xl">{name}</h3><img src={`/images/${img}.png`} alt={name} className="absolute left-[5%] top-[24%] w-[90%] zoom"/></a>)}</div><div className="mx-auto mt-3 h-[2px] w-[36%] bg-gray-200"><div className="h-full w-[18%] bg-brand"/></div></section>}
+import {ArrowUpRight} from 'lucide-react';
+
+const items = [
+  ['Mysore Pak', 'mysore-pak-card.jpg', '#bestsellers'],
+  ['Butter Murukku', 'butter-murukku-card.jpg', '#bestsellers'],
+  ['Kaju Katli', 'kaju-katli-card.jpg', '#bestsellers'],
+  ['Madras Mixture', 'madras-mixture-card.jpg', '/product/madras-mixture'],
+] as const;
+
+export default function Collection() {
+  return <section id="collection" className="reveal px-[6%] py-20 md:px-[4%] md:py-28 lg:py-32">
+    <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-16">
+      <h2 className="heading text-[2.1rem] font-light leading-[1.12] md:text-5xl lg:text-6xl">Explore Our <strong className="block font-bold">Signature Collection</strong></h2>
+      <div className="max-w-[360px] md:pb-1.5">
+        <p className="text-[15px] leading-relaxed text-gray-500">A carefully curated selection of traditional sweets and savory delights.</p>
+        <a href="/products" className="group mt-5 inline-flex items-center gap-2 border-b border-brand pb-1 text-[15px] font-semibold">View All <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></a>
+      </div>
+    </div>
+
+    {/* Each photo has its name printed along the bottom edge; the 8:9 frame crops that off so the name can sit below as text. */}
+    <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-20 md:gap-x-8 md:gap-y-14 lg:grid-cols-4">
+      {items.map(([name, img, href]) => <a key={img} href={href} className="group block lg:even:mt-14">
+        <div className="aspect-[8/9] overflow-hidden rounded-2xl bg-[#f6f4ee]"><img src={`/images/${img}`} alt="" className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105" /></div>
+        <p className="heading mt-5 flex items-center justify-between gap-2 text-lg md:text-2xl">{name}<ArrowUpRight size={20} strokeWidth={1.5} className="shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></p>
+      </a>)}
+    </div>
+  </section>;
+}

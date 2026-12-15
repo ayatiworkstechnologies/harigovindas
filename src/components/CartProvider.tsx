@@ -25,7 +25,7 @@ export function CartProvider({children}: {children: React.ReactNode}) {
     {children}
     {count > 0 && <div aria-hidden className="h-20" />}
     {/* Sticky bottom cart bar — appears once something is in the cart */}
-    {count > 0 && !show && <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brand/10 bg-white/95 shadow-[0_-6px_24px_rgba(0,0,0,0.08)] backdrop-blur">
+    {count > 0 && !show && <div className="intro-hide fixed inset-x-0 bottom-0 z-40 border-t border-brand/10 bg-white/95 shadow-[0_-6px_24px_rgba(0,0,0,0.08)] backdrop-blur">
       <div className="mx-auto flex max-w-[1600px] items-center gap-4 px-4 py-3 md:px-8">
         <div className="flex -space-x-3">{items.slice(0, 3).map(i => <img key={key(i)} src={`/images/${i.image}`} alt="" className="h-10 w-10 rounded-full border-2 border-white object-cover" />)}</div>
         <div className="min-w-0 flex-1">

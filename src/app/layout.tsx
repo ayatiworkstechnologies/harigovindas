@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import {Playfair, Manrope} from 'next/font/google';
+import {Playfair, Manrope, League_Gothic} from 'next/font/google';
 import './globals.css';
 import {CartProvider} from '@/components/CartProvider';
 import BackToTop from '@/components/BackToTop';
@@ -10,6 +10,9 @@ const playfair = Playfair({subsets: ['latin'], style: ['normal', 'italic'], axes
 // Secondary font — Manrope (variable: weight 200–800) for body text, buttons and UI.
 const manrope = Manrope({subsets: ['latin'], variable: '--font-manrope', display: 'swap'});
 
+// Poster font — only for the “Rich. Rooted. Real.” banner headline.
+const gothic = League_Gothic({subsets: ['latin'], variable: '--font-gothic', display: 'swap'});
+
 export const metadata: Metadata = {
   title: "Hari Govinda’s | Sweets & Savouries",
   description: 'Traditional sweets and savouries from Mysore.',
@@ -19,4 +22,4 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
 };
-export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="en" className={`${playfair.variable} ${manrope.variable}`}><body><CartProvider>{children}<BackToTop/></CartProvider></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}) {return <html lang="en" className={`${playfair.variable} ${manrope.variable} ${gothic.variable}`}><body><CartProvider>{children}<BackToTop/></CartProvider></body></html>}
