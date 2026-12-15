@@ -163,16 +163,22 @@ const store = {
 };
 const mapQuery = encodeURIComponent(`${store.name}, ${store.address}`);
 export function VisitUs() {
-  return <section className="reveal px-[3%] py-5">
-    <SectionHead title="Visit Us" text="Stop by on the Mysore–Bangalore highway for fresh sweets, hot savouries and a cup of filter coffee." href="/contact" />
-    <div className="mt-7 grid overflow-hidden rounded-xl border border-gray-100 md:grid-cols-[1.4fr_1fr]">
-      <iframe title="Map to Hari Govinda’s" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[280px] w-full border-0 md:h-full md:min-h-[340px]" />
-      <div className="flex flex-col gap-5 bg-white p-7 md:p-10">
-        <h3 className="heading text-2xl font-bold">{store.name}</h3>
-        <p className="flex gap-3 text-sm leading-relaxed text-gray-600"><MapPin size={18} className="mt-0.5 shrink-0 text-brand" />{store.address}</p>
-        <a href={`tel:${store.phone.replace(/\s/g, '')}`} className="flex gap-3 text-sm font-semibold hover:underline"><Phone size={18} className="shrink-0" />{store.phone}</a>
-        <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex w-fit items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0d3a29]">Get Directions <ArrowRight size={16} /></a>
+  return <section className="reveal px-[3%] py-12 md:py-20">
+    <div className="grid overflow-hidden rounded-[1.75rem] bg-brand text-white lg:min-h-[600px] lg:grid-cols-[1fr_1.25fr]">
+      <div className="flex flex-col px-7 py-11 sm:px-12 md:py-14 lg:px-[12%]">
+        <h2 className="heading text-5xl font-light leading-none md:text-6xl lg:text-7xl">Visit <strong className="font-bold">Us</strong></h2>
+        <p className="mt-6 max-w-[400px] text-[15px] leading-relaxed text-white/75 md:text-base">Stop by on the Mysore–Bangalore highway for fresh sweets, hot savouries and a cup of filter coffee.</p>
+        <div className="mt-12 lg:mt-auto lg:pt-14">
+          <h3 className="heading text-2xl font-semibold text-lime">{store.name}</h3>
+          <p className="mt-5 flex gap-4 border-t border-white/20 py-5 text-[15px] leading-relaxed"><MapPin size={19} strokeWidth={1.6} className="mt-0.5 shrink-0 text-lime" />{store.address}</p>
+          <a href={`tel:${store.phone.replace(/\s/g, '')}`} className="flex items-center gap-4 border-y border-white/20 py-5 text-[15px] font-semibold transition-colors hover:text-lime"><Phone size={19} strokeWidth={1.6} className="shrink-0 text-lime" />{store.phone}</a>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 rounded-full bg-lime px-7 py-3.5 text-sm font-bold text-brand transition-colors hover:bg-white">Get Directions <ArrowRight size={17} /></a>
+            <Link href="/contact" className="border-b border-white/50 pb-0.5 text-sm font-semibold transition-colors hover:border-lime hover:text-lime">Contact Us</Link>
+          </div>
+        </div>
       </div>
+      <iframe title="Map to Hari Govinda’s" src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[360px] w-full border-0 bg-[#f6f4ee] md:h-[440px] lg:h-full" />
     </div>
   </section>;
 }
